@@ -44,6 +44,12 @@ OPTIONAL_IMPORTS = {
     # In no extra.
     "espnet2.speechlm.trainer.deepspeed_trainer": {"deepspeed"},
     "espnet3.systems.speechlm.src.trainer.deepspeed_trainer": {"deepspeed"},
+    # RL post-training: Ray, Miles and SGLang come from
+    # tools/installers/install_miles_async_env.sh, and vLLM is installed by
+    # hand for the OWSM export. Only the modules that subclass or register
+    # with these libraries import them at module level.
+    "espnet2.rl.miles.actor": {"ray", "miles"},
+    "espnet2.rl.miles.components": {"ray", "miles"},
     # The [test] extra only: legacy HDF5 readers and writers.
     "espnet2.legacy.transform.cmvn": {"h5py"},
     "espnet2.legacy.transform.perturb": {"h5py"},
