@@ -104,8 +104,9 @@ def main():
         from sglang.srt.models.registry import ModelRegistry
 
         result["architectures"] = {}
-        # Model families add their SGLang architectures here.
-        for name, module_name in ():
+        for name, module_name in (
+            ("ESPnetOWSMForCausalLM", "espnet2.s2t.rl.sglang_model"),
+        ):
             expected = getattr(importlib.import_module(module_name), name)
             actual, architecture = ModelRegistry.resolve_model_cls([name])
             result["architectures"][name] = actual is expected and architecture == name
